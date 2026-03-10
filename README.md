@@ -67,19 +67,6 @@ All page navigation is handled through bookmark buttons rather than the default 
 ### Cost Owner Modeling
 The cost ownership data model enforces a many-to-one relationship — each employee has exactly one cost owner, but cost owners can own employees across any Business Unit regardless of reporting hierarchy. A `Cost Owner L2` column resolves L3 cost owners up to their L2 for rollup reporting, enabling the dashboard to answer both "who owns this cost?" and "who is accountable at the L2 level?"
 
----
-
-## Tools & Stack
-
-| Tool | Purpose |
-|------|---------|
-| Power BI Desktop | Dashboard development |
-| DAX | All measures and calculated columns |
-| Python (pandas) | Synthetic data generation |
-| Excel | Data staging |
-
----
-
 ## Data
 
 All 1,000 records are synthetically generated using Python. The dataset covers a fictional entertainment studio org with three Business Units, six L2 leaders, six L3 leaders, and employees distributed across US and European locations. No real employee, financial, or organizational data is used anywhere in this project.
