@@ -10,21 +10,27 @@ This dashboard is a self-built workforce planning tool developed to demonstrate 
 
 ### 1. Executive Summary
 The top-level view. Seven KPI cards summarize the full picture at a glance: Starting Budget, Dollar Change, Ending Budget, Severance Cost, Start HC, HC Change, and Future HC. Below the cards, four charts break down net savings by Leader 2, Business Unit, Action Type, and Action Timing — giving leadership an immediate read on where reductions are concentrated and when they take effect.
+<img width="1282" height="723" alt="Screenshot 2026-03-09 224239" src="https://github.com/user-attachments/assets/9fd2abf6-81e4-4783-a28f-661ee5191412" />
 
 ### 2. Action Timing
 Focused on the cadence of workforce changes over time. Key cards show reductions that are complete, pending, and due this month. A dual-axis combo chart tracks cumulative headcount reductions alongside cumulative net savings, making it easy to see whether the savings trajectory is on pace. An action composition stacked bar breaks down action types (Demote, Employee Retire, Position Add, etc.) by fiscal year. A matrix at the bottom cross-tabs net savings by Business Unit and year with expandable rows.
+<img width="1286" height="720" alt="Screenshot 2026-03-09 224259" src="https://github.com/user-attachments/assets/02cc8cd0-4f32-4a7b-beee-4430ff857aa1" />
 
 ### 3. Headcount Change
 Answers the question: *what happened to headcount and where?* Start HC, HC Change, Future HC, HC Change %, Reductions, and Additions are all surfaced as cards. A waterfall chart breaks down the headcount movement step by step (Position Add → Employee Retire → Position Removal → Total). A clustered bar compares Start vs Future HC by org level, and a matrix shows the same breakdown by Management Level with HC Change % highlighted in conditional formatting.
+<img width="1285" height="729" alt="Screenshot 2026-03-09 224313" src="https://github.com/user-attachments/assets/c3cda994-9d9b-433e-bcca-e195e4516e22" />
 
 ### 4. Cost Owner Details
 The most distinctive page in the dashboard. A dropdown lets the viewer select any Cost Owner — or view the full company — and all visuals update accordingly. The key insight this page surfaces is the **supervision gap**: an employee may roll up through one leadership hierarchy but be financially owned by a completely different leader. The "Not Supervised %" card quantifies exactly this — what percentage of a cost owner's headcount they own financially but do not directly supervise. Supporting visuals include a savings waterfall, a pie chart of savings by Business Unit, a gauge showing savings vs. the leader's target, a cost center breakdown table, and a scatter plot of net savings per HC change by country.
+<img width="1278" height="724" alt="Screenshot 2026-03-09 224325" src="https://github.com/user-attachments/assets/0a847520-fa52-4778-b176-ca5fd94d0bae" />
 
 ### 5. Detailed Table View
 A full granular record of all 1,000 employees with every field visible — Employee ID, Type, Org Level, Management Level, Lens flags, Business Unit, Division, Leader 2, Leader 3, and more. A dynamic record count card in the top right updates based on all active filters. A disclaimer note is pinned to the bottom confirming the data is synthetic.
+<img width="1283" height="726" alt="Screenshot 2026-03-09 224339" src="https://github.com/user-attachments/assets/d2a2f371-2cbd-4756-b431-7b766d2602ff" />
 
 ### 6. Line Item Cost Summary
 A clean financial summary table listing every cost component: Annual Salary, Bonus, Fringe, Reduction Savings, Demotion Savings, Promotion Cost, Position Add Cost, Net Savings, and Severance Cost. This gives finance stakeholders a single-pane view of the full cost model without navigating across pages.
+<img width="350" height="327" alt="Screenshot 2026-03-09 224409" src="https://github.com/user-attachments/assets/75ad49e7-5c02-4ccc-83c0-0aef577bcdd7" />
 
 ---
 
@@ -32,9 +38,10 @@ A clean financial summary table listing every cost component: Annual Salary, Bon
 
 ### Dynamic Lens Filter
 A slicer allows users to toggle between three views: no filter, **People Lens** (employees flagged under Lens1), and **Finance Lens** (employees flagged under Lens2). Rather than duplicating every measure, a central `SelectedLens` measure drives a `SWITCH(TRUE(), ...)` pattern embedded in every metric. This keeps the data model clean and ensures all visuals respond consistently to a single selection.
-
+ 
 ### Fiscal Year-to-Date (FYTD) Slicer
 The fiscal year runs April–March, not January–December. A date slicer lets users select any month and see all data from the start of that fiscal year through the selected date. The core challenge is that a naive month comparison breaks down across the fiscal boundary — March (month 3) would incorrectly rank before June (month 6) in a standard comparison. This was solved by remapping calendar months to fiscal positions using a MOD-based shift:
+<img width="1001" height="831" alt="image" src="https://github.com/user-attachments/assets/32cb696f-1255-43f3-986d-ff33da9990dc" />
 
 ```dax
 Fiscal Month = MOD(MONTH([Date]) - 4 + 12, 12) + 1
